@@ -1,0 +1,302 @@
+Survey Generator – Role-wise Module Distribution (MERN Stack)
+Your project will have 3 roles:
+1. Super Admin: Manages and monitors all registered users and survey forms.
+2. User (Survey Creator): Creates, publishes and shares survey forms and manages responses.
+3. Viewer (Respondent): Opens the shared survey link and submits responses without creating an account.
+
+1. Role-wise Module Distribution
+Module	Super Admin	User	Viewer
+Dashboard	✓	✓	—
+Registration	—	✓	—
+Login / Logout	✓	✓	—
+Manage Profile	✓	✓	—
+Change Password	✓	✓	—
+View All Users	✓	—	—
+View User Details	✓	—	—
+View All Survey Forms	✓	—	—
+View Survey Form Details	✓	—	—
+Create Survey Form	—	✓	—
+Edit Survey Form	—	✓	—
+Delete Survey Form	—	✓	—
+Add Survey Questions	—	✓	—
+Edit / Delete Questions	—	✓	—
+Add Question Options	—	✓	—
+Preview Survey Form	—	✓	—
+Publish Survey Form	—	✓	—
+Unpublish Survey Form	—	✓	—
+Generate Shareable Link	—	✓	—
+Share Survey Link	—	✓	—
+View Published Survey	—	—	✓
+Fill Survey Form	—	—	✓
+Submit Survey Response	—	—	✓
+View My Survey Forms	—	✓	—
+View Survey Responses	—	✓	—
+View Response Details	—	✓	—
+Generate Survey Reports	—	✓	—
+Download Reports (PDF/Excel)	—	✓	—
+View Response Statistics	—	✓	—
+Legend: ✓ = Access | — = No Access
+
+2. Recommended Survey Question Types
+Your User (Survey Creator) should be able to add different question types:
+No.	Question Type	Example
+1	Short Text	Enter your name
+2	Long Text	Give your feedback
+3	Radio Button	Select your gender
+4	Checkbox	Select your hobbies
+5	Dropdown	Select your city
+6	Rating	Rate our service (1–5)
+7	Yes / No	Are you satisfied?
+8	Date	Select your date
+
+
+
+
+3) MongoDB Collection List
+
+users Collection
+
+3.1) Sample document – User:
+
+{
+  "_id": "676a10000000000000000001",
+  "name": "Rahul Patel",
+  "email": "rahul@gmail.com",
+  "password": "$2b$10$hashedPasswordExample",
+  "mobile": "9876543210",
+  "role": "user",
+  "status": "active",
+  "createdAt": "2026-12-25T10:00:00.000Z"
+}
+3.2) super admin 
+{
+  "_id": "676a10000000000000000002",
+  "name": "Super Admin",
+  "email": "admin@gmail.com",
+  "password": "$2b$10$hashedPasswordExample",
+  "role": "superadmin",
+  "status": "active"
+}
+
+Surveys Collection
+{
+  "_id": "676a20000000000000000001",
+  "userId": "676a10000000000000000001",
+  "title": "Customer Satisfaction Survey",
+  "description": "Please share your experience with our services.",
+  "category": "Customer Feedback",
+  "publicLink": "survey/abc123xyz",
+  "status": "published",
+  "questions": [
+    {
+      "questionText": "What is your name?",
+      "questionType": "short_text",
+      "options": [],
+      "required": true
+    },
+    {
+      "questionText": "How satisfied are you with our service?",
+      "questionType": "radio",
+      "options": [
+        "Excellent",
+        "Good",
+        "Average",
+        "Poor"
+      ],
+      "required": true
+    },
+    {
+      "questionText": "Which services have you used?",
+      "questionType": "checkbox",
+      "options": [
+        "Web Development",
+        "Mobile App",
+        "Digital Marketing"
+      ],
+      "required": true
+    },
+    {
+      "questionText": "Any suggestions?",
+      "questionType": "long_text",
+      "options": [],
+      "required": false
+    }
+  ],
+  "createdAt": "2026-12-25T10:00:00.000Z",
+  "updatedAt": "2026-12-25T10:00:00.000Z"
+}
+
+responses Collection
+{
+  "_id": "676a30000000000000000001",
+  "surveyId": "676a20000000000000000001",
+  "answers": [
+    {
+      "questionId": "Q1",
+      "questionText": "What is your name?",
+      "answer": "Amit Shah"
+    },
+    {
+      "questionId": "Q2",
+      "questionText": "How satisfied are you with our service?",
+      "answer": "Excellent"
+    },
+    {
+      "questionId": "Q3",
+      "questionText": "Which services have you used?",
+      "answer": [
+        "Web Development",
+        "Mobile App"
+      ]
+    },
+    {
+      "questionId": "Q4",
+      "questionText": "Any suggestions?",
+      "answer": "Excellent service and support."
+    }
+  ],
+  "submittedAt": "2026-12-25T11:00:00.000Z"
+}
+
+
+1. Complete React Folder Structure
+
+
+frontend/
+│
+└── src/
+    │
+    ├── components/
+    │   ├── Header.jsx
+    │   ├── Footer.jsx
+    │   ├── Sidebar.jsx
+    │   ├── ProtectedRoute.jsx
+    │   ├── PublicRoute.jsx
+    │   ├── Loader.jsx
+    │   └── ConfirmDialog.jsx
+    │
+    ├── layouts/
+    │   ├── AdminLayout.jsx
+    │   ├── UserLayout.jsx
+    │   └── PublicLayout.jsx
+    │
+    ├── pages/
+    │   │
+    │   ├── public/
+    │   │   ├── Home.jsx
+    │   │   ├── Login.jsx
+    │   │   ├── Register.jsx
+    │   │   ├── ForgotPassword.jsx
+    │   │   ├── ResetPassword.jsx
+    │   │   │
+    │   │   └── survey/
+    │   │       ├── ViewSurvey.jsx
+    │   │       ├── SubmitResponse.jsx
+    │   │       └── ThankYou.jsx
+    │   │
+    │   ├── admin/
+    │   │   │
+    │   │   ├── dashboard/
+    │   │   │   └── Dashboard.jsx
+    │   │   │
+    │   │   ├── users/
+    │   │   │   ├── UserList.jsx
+    │   │   │   └── UserDetails.jsx
+    │   │   │
+    │   │   ├── surveys/
+    │   │   │   ├── SurveyList.jsx
+    │   │   │   └── SurveyDetails.jsx
+    │   │   │
+    │   │   └── profile/
+    │   │       ├── MyProfile.jsx
+    │   │       └── ChangePassword.jsx
+    │   │
+    │   └── user/
+    │       │
+    │       ├── dashboard/
+    │       │   └── Dashboard.jsx
+    │       │
+    │       ├── surveys/
+    │       │   ├── SurveyList.jsx
+    │       │   ├── AddSurvey.jsx
+    │       │   ├── EditSurvey.jsx
+    │       │   ├── SurveyDetails.jsx
+    │       │   ├── PreviewSurvey.jsx
+    │       │   └── PublishSurvey.jsx
+    │       │
+    │       ├── questions/
+    │       │   ├── QuestionList.jsx
+    │       │   ├── AddQuestion.jsx
+    │       │   └── EditQuestion.jsx
+    │       │
+    │       ├── responses/
+    │       │   ├── ResponseList.jsx
+    │       │   ├── ResponseDetails.jsx
+    │       │   └── ResponseReport.jsx
+    │       │
+    │       ├── reports/
+    │       │   ├── SurveyReport.jsx
+    │       │   └── ExportReport.jsx
+    │       │
+    │       └── profile/
+    │           ├── MyProfile.jsx
+    │           └── ChangePassword.jsx
+    │
+    ├── App.jsx
+    └── main.jsx
+
+
+
+
+
+
+
+
+Backend folder structure ( node )
+
+backend/
+│
+├── config/
+│   └── db.js
+│
+├── models/
+│   ├── User.js
+│   ├── Survey.js
+│   └── Response.js
+│
+├── controllers/
+│   ├── userController.js
+│   ├── surveyController.js
+│   └── responseController.js
+│
+├── routes/
+│   ├── authRoutes.js
+│   ├── adminRoutes.js
+│   ├── userRoutes.js
+│   ├── surveyRoutes.js
+│   ├── questionRoutes.js
+│   ├── responseRoutes.js
+│   └── reportRoutes.js
+│
+├── middleware/
+│   ├── authMiddleware.js
+│   ├── roleMiddleware.js
+│   └── errorMiddleware.js
+│
+├── utils/
+│   ├── generateSurveyToken.js
+│   └── generateReport.js
+│
+├── seeders/
+│   ├── userSeeder.js
+│   ├── surveySeeder.js
+│   ├── responseSeeder.js
+│
+├── uploads/
+│   └── reports/
+│
+├── .env
+├── .gitignore
+├── package.json
+└── server.js
+
