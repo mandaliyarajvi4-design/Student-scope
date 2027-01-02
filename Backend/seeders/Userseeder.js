@@ -14,7 +14,7 @@ const seedUsers = async () => {
         _id: "676a10000000000000000001",
         name: "Rahul Patel",
         email: "rahul@gmail.com",
-        password: "Rahul@123",
+        password: "rahul@1234",
         mobile: "9876543210",
         role: "user"
       },
@@ -28,6 +28,7 @@ const seedUsers = async () => {
     ];
 
     for (const item of users) {
+      const passwordHash = await bcrypt.hash(item.password, 10);
       const exists = await User.findOne({
         $or: [
           { _id: item._id },
@@ -36,13 +37,19 @@ const seedUsers = async () => {
       });
 
       if (exists) {
-        console.log(`${item.email} already exists`);
+        exists.name = item.name;
+        exists.email = item.email;
+        exists.password = passwordHash;
+        exists.mobile = item.mobile;
+        exists.role = item.role;
+        await exists.save();
+        console.log(`${item.email} password refreshed`);
         continue;
       }
 
       await User.create({
         ...item,
-        password: await bcrypt.hash(item.password, 10)
+        password: passwordHash
       });
 
       console.log(`${item.email} created`);

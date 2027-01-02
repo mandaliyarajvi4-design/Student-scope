@@ -1,21 +1,12 @@
-
-const router = require("express").Router();
-const protect = require("../middleware/Authmiddleware");
-const authorizeRoles = require("../middleware/Rolemiddleware");
+const express = require("express");
+const router = express.Router();
 
 const {
-  getAllUsers,
-  getUserById
-} = require("../controllers/Usercontroller");
+  getDashboardStats,
+  getAllUsers
+} = require("../controllers/adminController");
 
-const {
-  getAllSurveys
-} = require("../controllers/Surveycontroller");
-
-router.use(protect, authorizeRoles("superadmin"));
-
+router.get("/dashboard", getDashboardStats);
 router.get("/users", getAllUsers);
-router.get("/users/:id", getUserById);
-router.get("/surveys", getAllSurveys);
 
 module.exports = router;

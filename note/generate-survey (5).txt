@@ -188,7 +188,6 @@ frontend/
     │   │   ├── Register.jsx
     │   │   ├── ForgotPassword.jsx
     │   │   ├── ResetPassword.jsx
-    │   │   │
     │   │   └── survey/
     │   │       ├── ViewSurvey.jsx
     │   │       ├── SubmitResponse.jsx

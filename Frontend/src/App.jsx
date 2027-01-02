@@ -1,122 +1,265 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+// Components
+import ProtectedRoute from "./components/ProtectedRoute";
+import PublicRoute from "./components/PublicRoute";
+
+// Layouts
+import AdminLayout from "./layouts/AdminLayout";
+import UserLayout from "./layouts/UserLayout";
+import PublicLayout from "./layouts/PublicLayout";
+
+// Public Pages
+import Home from "./pages/public/Home";
+import Login from "./pages/public/Login";
+import Register from "./pages/public/Register";
+import ForgotPassword from "./pages/public/Forgotpassword";
+import ResetPassword from "./pages/public/Resetpassword";
+
+// Viewer Pages
+import ViewSurvey from "./pages/public/survey/Viewsurvey";
+import SubmitResponse from "./pages/public/survey/Submitresponse";
+import ThankYou from "./pages/public/survey/Thankyou";
+
+// Admin Pages
+import AdminDashboard from "./pages/admin/dashboard/Dashboard";
+import UserList from "./pages/admin/users/Userlist";
+import UserDetails from "./pages/admin/Userdetails";
+import AdminSurveyList from "./pages/admin/surveys/Surveylist";
+import AdminSurveyDetails from "./pages/admin/surveys/Surveydetails";
+import AdminProfile from "./pages/admin/profile/Myprofile";
+import AdminChangePassword from "./pages/admin/profile/Changepassword";
+
+// User Dashboard
+import UserDashboard from "./pages/user/dashboard/Dashboard";
+
+// User Survey Pages
+import SurveyList from "./pages/user/surveys/Surveylist";
+import AddSurvey from "./pages/user/surveys/Addsurvey";
+import EditSurvey from "./pages/user/surveys/Editsurvey";
+import SurveyDetails from "./pages/user/surveys/Surveydetails";
+import PreviewSurvey from "./pages/user/surveys/Previewsurvey";
+import PublishSurvey from "./pages/user/surveys/Publishsurvey";
+
+// Question Pages
+import QuestionList from "./pages/user/questions/Questionlist";
+import AddQuestion from "./pages/user/questions/AddQuestion";
+import EditQuestion from "./pages/user/questions/EditQuestion";
+
+// Response Pages
+import ResponseList from "./pages/user/responses/Responselist";
+import ResponseDetails from "./pages/user/responses/Responsedetails";
+import ResponseReport from "./pages/user/responses/Responsereport.jsx";
+
+
+// Report Pages
+import SurveyReport from "./pages/user/reports/Surveyreport";
+import ExportReport from "./pages/user/reports/Exportreport";
+
+// User Profile
+import UserProfile from "./pages/user/profile/Myprofile";
+import UserChangePassword from "./pages/user/profile/Changepassword";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <Routes>
 
-      <div className="ticks"></div>
+      {/* Public Routes */}
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<Home />} />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <Route element={<PublicRoute />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/forgot-password"
+            element={<ForgotPassword />}
+          />
+          <Route
+            path="/reset-password/:token"
+            element={<ResetPassword />}
+          />
+        </Route>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* Viewer Routes - No Login Required */}
+        <Route path="/survey/:token" element={<ViewSurvey />} />
+
+        <Route
+          path="/survey/:token/fill"
+          element={<SubmitResponse />}
+        />
+
+        <Route
+          path="/survey/thank-you"
+          element={<ThankYou />}
+        />
+      </Route>
+{/* Super Admin Routes */}
+<Route
+  element={<ProtectedRoute allowedRoles={["superadmin"]} />}
+>
+  <Route path="/admin" element={<AdminLayout />}>
+
+    {/* Default Dashboard */}
+    <Route
+      index
+      element={<Navigate to="dashboard" replace />}
+    />
+
+    {/* Dashboard */}
+    <Route
+      path="dashboard"
+      element={<AdminDashboard />}
+    />
+
+    {/* User Management */}
+    <Route
+      path="users"
+      element={<UserList />}
+    />
+
+    <Route
+      path="users/:id"
+      element={<UserDetails />}
+    />
+
+    {/* Survey Management */}
+    <Route
+      path="surveys"
+      element={<AdminSurveyList />}
+    />
+
+    <Route
+      path="surveys/:id"
+      element={<AdminSurveyDetails />}
+    />
+
+    {/* Admin Profile */}
+    <Route
+      path="profile"
+      element={<AdminProfile />}
+    />
+
+    {/* Change Password */}
+    <Route
+      path="change-password"
+      element={<AdminChangePassword />}
+    />
+
+  </Route>
+</Route>
+
+
+      {/* User Routes */}
+      <Route
+        element={<ProtectedRoute allowedRoles={["user"]} />}
+      >
+        <Route path="/user" element={<UserLayout />}>
+
+          <Route
+            path="dashboard"
+            element={<UserDashboard />}
+          />
+
+          {/* Survey Management */}
+          <Route path="surveys" element={<SurveyList />} />
+
+          <Route
+            path="surveys/add"
+            element={<AddSurvey />}
+          />
+
+          <Route
+            path="surveys/edit/:id"
+            element={<EditSurvey />}
+          />
+
+          <Route
+            path="surveys/:id"
+            element={<SurveyDetails />}
+          />
+
+          <Route
+            path="surveys/preview/:id"
+            element={<PreviewSurvey />}
+          />
+
+          <Route
+            path="surveys/publish/:id"
+            element={<PublishSurvey />}
+          />
+
+          {/* Question Management */}
+          <Route
+            path="surveys/:surveyId/questions"
+            element={<QuestionList />}
+          />
+
+          <Route
+            path="surveys/:surveyId/questions/add"
+            element={<AddQuestion />}
+          />
+
+          <Route
+            path="questions/edit/:id"
+            element={<EditQuestion />}
+          />
+
+          {/* Responses */}
+          <Route
+            path="responses"
+            element={<ResponseList />}
+          />
+
+          <Route
+            path="responses/:id"
+            element={<ResponseDetails />}
+          />
+
+          <Route
+            path="response-report"
+            element={<ResponseReport />}
+          />
+
+          {/* Reports */}
+          <Route
+            path="reports"
+            element={<SurveyReport />}
+          />
+
+          <Route
+            path="reports/export"
+            element={<ExportReport />}
+          />
+
+          {/* Profile */}
+          <Route
+            path="profile"
+            element={<UserProfile />}
+          />
+
+          <Route
+            path="change-password"
+            element={<UserChangePassword />}
+          />
+
+        </Route>
+      </Route>
+
+      {/* Not Found */}
+      <Route
+        path="*"
+        element={
+          <div className="auth-container">
+            <div className="auth-card">
+              <h2>404 - Page Not Found</h2>
+              <p>Requested page does not exist.</p>
+            </div>
+          </div>
+        }
+      />
+
+    </Routes>
+  );
 }
-
-export default App
+export default App;
